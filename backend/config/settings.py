@@ -126,7 +126,7 @@ SIMPLE_JWT = {
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
 
-CORS_ALLOWED_ORIGINS = [
+_env_cors = [
     o.strip()
     for o in os.getenv(
         "CORS_ALLOWED_ORIGINS",
@@ -134,4 +134,10 @@ CORS_ALLOWED_ORIGINS = [
     ).split(",")
     if o.strip()
 ]
+_capacitor_origins = [
+    "https://localhost",
+    "http://localhost",
+    "capacitor://localhost",
+]
+CORS_ALLOWED_ORIGINS = list(dict.fromkeys(_env_cors + _capacitor_origins))
 CORS_ALLOW_CREDENTIALS = True

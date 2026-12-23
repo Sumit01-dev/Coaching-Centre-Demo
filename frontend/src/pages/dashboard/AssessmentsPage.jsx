@@ -257,11 +257,25 @@ export default function AssessmentsPage() {
                     {m.batch_name && <p className="text-[11px] text-indigo-600 font-medium mt-1">Batch: {m.batch_name}</p>}
                   </div>
                 </div>
-                {(m.external_url || m.file) && (
-                  <a href={m.external_url || m.file} target="_blank" rel="noreferrer" download className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline shrink-0">
-                    Download <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
+                {(m.external_url || m.file) && (() => {
+                  const rawUrl = m.external_url || m.file;
+                  const backendOrigin = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1").replace(/\/api\/v1\/?$/, "");
+                  const fullUrl = rawUrl.startsWith("http") ? rawUrl : `${backendOrigin}${rawUrl}`;
+                  return (
+                    <a
+                      href={fullUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.open(fullUrl, "_blank", "noopener,noreferrer");
+                      }}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline shrink-0"
+                    >
+                      Download <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  );
+                })()}
               </div>
             ))}
           </div>
